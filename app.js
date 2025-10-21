@@ -1,47 +1,38 @@
-function smartATM(amount) {
-  var denominations = [5000, 1000, 500, 100, 50, 20, 10];
-  var result = {};
+function smartATM() {
+  var amount = +(document.getElementById("amountInput").value);
+  var notes = [5000, 1000, 500, 100, 50, 20, 10];
   var totalNotes = 0;
+  var notesList = document.getElementById("notesList");
+  var totalNotesText = document.getElementById("totalNotes");
+  var errorMsg = document.getElementById("errorMsg");
+  var outputDiv = document.getElementById("output");
 
-  if (amount % 10 !== 0) {
-    console.log("Cannot dispense the exact amount with available denominations.");
+  notesList.innerHTML = "";
+  totalNotesText.innerHTML = "";
+  errorMsg.style.display = "none";
+  outputDiv.style.display = "none";
+
+  if (!(amount) || amount <= 0) {
+    errorMsg.innerText = "Please enter a valid amount.";
+    errorMsg.style.display = "block";
     return;
   }
 
-  var reserve = amount > 1000 ? 400 : 0;
-  var mainAmount = amount - reserve;
-
-  for (var note of denominations) {
-    if (mainAmount >= note) {
-      var count = Math.floor(mainAmount / note);
-      mainAmount = mainAmount % note;
-      result[note] = count;
-      totalNotes += count;
-    } else {
-      result[note] = 0;
-    }
+  if (amount % 10 !== 0) {
+    errorMsg.innerText = "Amount must be in multiples of 10.";
+    errorMsg.style.display = "block";
+    return;
   }
 
-  for (var note of denominations.slice().reverse()) {
-    if (reserve >= note) {
-      var count = Math.floor(reserve / note);
-      reserve = reserve % note;
-      result[note] = (result[note] || 0) + count;
-      totalNotes += count;
-    }
+  outputDiv.style.display = "block";
+
+  for (var i = 0; i < notes.length; i++) {
+    var note = notes[i];
+    var count = Math.floor(amount / note);
+    amount = amount % note;
+    totalNotes = totalNotes + count;
+    notesList.innerHTML = notesList.innerHTML + "<p>" + note + ": " + count + "</p>";
   }
 
-  console.log(`\n Input Amount: ${amount}\n`);
-  for (var note of denominations) {
-    console.log(`${note}: ${result[note]}`);
-  }
-  console.log(`\n Total Notes: ${totalNotes}\n`);
+  totalNotesText.innerHTML = "Total Notes: " + totalNotes;
 }
-
-smartATM(7000);
-  console.log("------------------------------");
-smartATM(12430);
-  console.log("------------------------------");
-smartATM(6000);
-  console.log("------------------------------");
-smartATM(12345);

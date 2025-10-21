@@ -1,13 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart-ATM</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart ATM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-    
+<body class="bg-gray-900 text-white flex flex-col items-center justify-center min-h-screen">
 
-    <script src="app.js"></script>
+  <div class="bg-gray-800 p-8 rounded-2xl shadow-lg w-96 text-center">
+    <h1 class="text-3xl font-bold mb-6 text-green-400">Smart ATM</h1>
+
+    <input id="amountInput" type="number" placeholder="Enter amount (e.g. 7000)" 
+      class="w-full p-2 mb-4 text-black rounded-md outline-none focus:ring-2 focus:ring-green-400">
+
+    <button onclick="smartATM()" 
+      class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md w-full transition">
+      Withdraw Cash
+    </button>
+
+    <div id="output" class="mt-6 text-left bg-gray-700 p-4 rounded-lg hidden">
+      <h2 class="text-xl font-semibold mb-2 text-green-300">Dispensed Notes:</h2>
+      <div id="notesList" class="space-y-1"></div>
+      <p id="totalNotes" class="mt-3 font-bold text-green-400"></p>
+    </div>
+
+    <p id="errorMsg" class="text-red-400 mt-4 font-semibold hidden"></p>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
